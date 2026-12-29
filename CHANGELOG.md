@@ -65,6 +65,11 @@ Notable changes to BondFoundry. The format follows
 ### Fixed
 
 - bondfoundry-notifications decodes the `framework_ref` and `request_payload` JSONB columns, so Slack and Teams messages render without an `AttributeError` (#311).
+- bondfoundry-fix-acceptor rejects a zero, negative or non-finite approval poll interval and a bad port value with a clear error (#290).
+- bondfoundry-eval records a failed or timed-out request as a failed case and still writes the report, instead of aborting the whole run (#315).
+- The position summary and position detail endpoints return 422 for a badly formed as_of date, instead of 500 (#320).
+- `bondfoundry-finos coverage` and `catalog-coverage` reject non-finite or out-of-range `--threshold` values. Negative values and NaN can no longer pass the coverage gate (#321).
+- GET /api/v1/curves/ applies every filter it accepts (currency, date_from, date_to, source) together with offset, instead of silently ignoring some of them (#316).
 - The bondfoundry-notifications README example for registering a channel and dispatching an event now runs against the current API (#312).
 
 - RedisMessageBroker acknowledges a handled message by its stream id instead of its UUID, so handled messages no longer stay in the consumer group's pending list (#305).
@@ -220,6 +225,7 @@ Notable changes to BondFoundry. The format follows
 - `validate_new_order_single` checks that `Symbol (55)` is a well-formed ISIN with a valid
   Luhn check digit instead of only a 12-character string
   ([#247](https://github.com/esploro-group/bondfoundry/issues/247)).
+- StaticCSVCurveProvider raises an error naming the file and line for a bad row, instead of logging and dropping every curve in the file(#284)
 
 ### Security
 
