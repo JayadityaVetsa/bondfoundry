@@ -64,6 +64,7 @@ Notable changes to BondFoundry. The format follows
 
 ### Fixed
 
+- bondfoundry-notifications decodes the `framework_ref` and `request_payload` JSONB columns, so Slack and Teams messages render without an `AttributeError` (#311).
 - The bondfoundry-notifications README example for registering a channel and dispatching an event now runs against the current API (#312).
 
 - RedisMessageBroker acknowledges a handled message by its stream id instead of its UUID, so handled messages no longer stay in the consumer group's pending list (#305).
